@@ -1,42 +1,64 @@
 const Comment = require('../models/comment.models');
+const { sendSuccess, sendError } = require('../utils/response');
 
 // POST /comments - Create comment
 const createComment = async (req, res) => {
   try {
-    const comment = await Comment.create(req.body);
-    res.status(201).json(comment);
+    const { content, post } = req.body;
+
+    const comment = await Comment.create({
+      content,
+      post,
+      author: req.user._id
+    });
+
+    return sendSuccess(res, 201, 'Comment created successfully', comment);
   } catch (error) {
-    res.status(400).json({ message: error.message });
+    return sendError(res, 400, error.message);
   }
 };
 
 // PATCH /comments/:id - Update comment
 const updateComment = async (req, res) => {
   try {
-    const comment = await Comment.findByIdAndUpdate(
-      req.params.id, 
-      req.body, 
-      { new: true, runValidators: true }
-    );
+    const comment = await Comment.findById(req.params.id);
+
     if (!comment) {
-      return res.status(404).json({ message: 'Comment not found' });
+      return sendError(res, 404, 'Comment not found');
     }
-    res.status(200).json(comment);
+
+    if (comment.author.toString() !== req.user._id.toString()) {
+      return sendError(res, 403, 'Not authorized to update this comment');
+    }
+
+    comment.content = req.body.content ?? comment.content;
+
+    await comment.save();
+
+    return sendSuccess(res, 200, 'Comment updated successfully', comment);
   } catch (error) {
-    res.status(400).json({ message: error.message });
+    return sendError(res, 400, error.message);
   }
 };
 
 // DELETE /comments/:id - Delete comment
 const deleteComment = async (req, res) => {
   try {
-    const comment = await Comment.findByIdAndDelete(req.params.id);
+    const comment = await Comment.findById(req.params.id);
+
     if (!comment) {
-      return res.status(404).json({ message: 'Comment not found' });
+      return sendError(res, 404, 'Comment not found');
     }
-    res.status(200).json({ message: 'Comment deleted successfully' });
+
+    if (comment.author.toString() !== req.user._id.toString()) {
+      return sendError(res, 403, 'Not authorized to delete this comment');
+    }
+
+    await comment.deleteOne();
+
+    return sendSuccess(res, 200, 'Comment deleted successfully');
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    return sendError(res, 500, error.message);
   }
 };
 

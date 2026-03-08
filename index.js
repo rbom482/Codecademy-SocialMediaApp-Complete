@@ -2,6 +2,8 @@ const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 require('dotenv').config();
+const cookieParser = require('cookie-parser');
+const { sendSuccess } = require('./src/utils/response');
 
 const userRoutes = require('./src/routes/user.routes');
 const postRoutes = require('./src/routes/post.routes');
@@ -10,17 +12,18 @@ const commentRoutes = require('./src/routes/comment.routes');
 const app = express();
 
 // Middlewares
-app.use(cors());
+app.use(cors({
+  origin: process.env.CLIENT_URL,
+  credentials: true
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
-// Serve static files from uploads folder
+app.use(cookieParser());
 app.use('/uploads', express.static('uploads'));
 
 // Welcome Route
 app.get('/', (req, res) => {
-  res.json({
-    message: '🎉 Welcome to Social Media App API',
+  return sendSuccess(res, 200, 'Welcome to Social Media App API', {
     version: '1.0.0',
     endpoints: {
       users: '/users',

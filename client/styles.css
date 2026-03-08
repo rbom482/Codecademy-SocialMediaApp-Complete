@@ -1,0 +1,171 @@
+/* ===============================
+   SocialMediaApp - styles.css
+   =============================== */
+
+/* ---------- Color Theme Variables ---------- */
+:root {
+  --bg-light: #F4E7E1;
+  --primary-color: #FF9B45;
+  --secondary-color: #D5451B;
+  --dark-color: #521C0D;
+  --success-color: #28a745;
+  --danger-color: #dc3545;
+}
+
+/* ---------- Body & Background ---------- */
+body {
+  background-color: var(--bg-light);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Navbar ---------- */
+.navbar.bg-dark {
+  background: var(--primary-color) !important;
+  border-bottom: 2px solid var(--secondary-color) !important;
+}
+
+.navbar-brand {
+  color: var(--dark-color) !important;
+  font-weight: bold;
+}
+
+.navbar-brand-text {
+  font-size: 1.1rem;
+}
+
+.nav-link {
+  color: var(--dark-color) !important;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: white !important;
+  background-color: var(--secondary-color);
+  border-radius: 5px;
+}
+
+/* ---------- Custom Header ---------- */
+.custom-header {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(82, 28, 13, 0.15);
+  max-width: 100%;
+}
+
+.intro-box {
+  background: #ffffff;
+  color: var(--dark-color) !important;
+  padding: 15px 20px;
+  border-radius: 10px;
+  max-width: 700px;
+  line-height: 1.6;
+  margin: 0 auto;
+  box-shadow: 0 4px 10px rgba(82, 28, 13, 0.1);
+}
+
+/* ---------- Posts Section ---------- */
+.post-card {
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(82, 28, 13, 0.15);
+}
+
+.post-image {
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--dark-color);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background-color: var(--secondary-color);
+  border-color: var(--secondary-color);
+  color: white;
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  border-color: #6c757d;
+}
+
+.btn-secondary:hover {
+  background-color: #5a6268;
+  border-color: #545b62;
+}
+
+.btn-danger {
+  background-color: var(--danger-color);
+  border-color: var(--danger-color);
+}
+
+/* ---------- Forms ---------- */
+.form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(255, 155, 69, 0.25);
+}
+
+/* ---------- Profile ---------- */
+.profile-pic {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border: 3px solid var(--primary-color);
+}
+
+/* ---------- Comments ---------- */
+.comment-card {
+  background-color: #f8f9fa;
+  border-left: 3px solid var(--primary-color);
+  padding: 10px 15px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+}
+
+/* ---------- Alert Messages ---------- */
+.alert {
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+/* ---------- Loading Spinner ---------- */
+.spinner-border {
+  color: var(--primary-color);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  margin-top: auto;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .custom-header {
+    margin: 0 10px;
+    padding: 1.5rem !important;
+  }
+  
+  .custom-header h1 {
+    font-size: 1.8rem !important;
+  }
+  
+  .navbar-brand-text {
+    font-size: 1rem;
+  }
+}
